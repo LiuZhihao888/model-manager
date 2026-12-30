@@ -2434,6 +2434,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
   }
   // 记住用户授权过的库文件夹句柄：之后添加/保存自动写入，不再弹文件夹选择框
   var rootHandleCache = null, rootHandleLoaded = false, rootHandleLoading = false, rootHandlePromise = null;
+  var localWrite = false, localDetectP = null;
   function loadRootHandle() {
     if (rootHandleLoaded) return Promise.resolve(rootHandleCache);
     if (rootHandlePromise) return rootHandlePromise;
@@ -2948,7 +2949,48 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     if (!allowPrompt) return null; // 自动路径仅静默复用，绝不弹「选择此网站可以保存更改的位置」
     return pickNewRootHandle();
   }
+  // 本地服务模式：页面由 127.0.0.1 提供，直接服务写库文件夹，零弹窗
+  function detectLocalServer() {
+    if (localDetectP) return localDetectP;
+    var okOrigin = /^https?:$/.test(location.protocol) && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+    localDetectP = okOrigin ? fetch('/__env', { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (j) { localWrite = !!(j && j.localServer); return localWrite; })
+      .catch(function () { localWrite = false; return false; }) : Promise.resolve(false);
+    return localDetectP;
+  }
+  function localSave(rel, text, noOverwrite) {
+    return fetch('/__save', { method: 'POST', headers: { 'Content-Type': 'application/json;charset=utf-8' },
+      body: JSON.stringify({ rel: rel, text: text, noOverwrite: !!noOverwrite }) })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: {} }; }); })
+      .then(function (o) {
+        if (o.j && o.j.ok) return o.j.rel;
+        var err = new Error((o.j && o.j.error) || ('HTTP ' + o.status));
+        err.exists = !!(o.j && o.j.exists);
+        throw err;
+      });
+  }
+  async function localWriteBundle(b) {
+    var files = b.files || [];
+    var base = b.mode === 'folder' ? ('项目/' + b.relBase + '/') : '模型/';
+    var wroteEntry = false;
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var rawRel = String(f.__rel || f.webkitRelativePath || f.name);
+      var rel = b.mode === 'folder' ? rawRel.replace(/^[^/]+\//, '') : f.name;
+      var parts = rel.split('/').filter(Boolean);
+      if (!parts.length || parts.some(function (p) { return p === '.' || p === '..'; })) continue;
+      await localSave(base + parts.join('/'), await readFileText(f), false);
+      if (b.mode === 'folder' ? parts.join('/') === b.entryRel : parts.join('/') === f.name) wroteEntry = true;
+    }
+    if (!wroteEntry) throw new Error('入口文件未写入');
+    return base + (b.mode === 'folder' ? b.entryRel : (files[0] ? files[0].name : ''));
+  }
   async function writeBundle(b, root) {
+    if (localWrite) {
+      try { return { path: await localWriteBundle(b), written: true }; }
+      catch (e) { return { path: '', written: false, err: e }; }
+    }
     if (!root) return { path: '', written: false };
     try {
       var rel = await writeToManagerFolder(root, b.mode, b.relBase, b.files, b.entryRel, function (f) {
@@ -2966,7 +3008,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     var added = [], fallback = 0;
     for (var i = 0; i < bundles.length; i++) {
       var b = bundles[i];
-      var wr = root ? await writeBundle(b, root) : { path: '', written: false };
+      var wr = (root || localWrite) ? await writeBundle(b, root) : { path: '', written: false };
       var blobKey = '', path = '';
       if (wr.written && wr.path) path = wr.path;
       else {
@@ -3019,6 +3061,20 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     var html = payloads[it.id];
     if (typeof html !== 'string' && it.blobKey) html = await addonDBGet(it.blobKey);
     if (typeof html !== 'string') { toast('未找到该成果的本机内容，请重新添加'); return; }
+    var fname0 = String(it.title || '成果').replace(/[\\/:*?"<>|#]+/g, '_').replace(/\s+/g, ' ').trim().slice(0, 80) || '成果';
+    if (!/\.html?$/i.test(fname0)) fname0 += '.html';
+    if (localWrite) {
+      var stem = fname0.replace(/\.html?$/i, ''), rel0 = '模型/' + fname0, seq0 = 2;
+      try {
+        while (true) {
+          try { await localSave(rel0, html, true); break; }
+          catch (e) { if (!e.exists) throw e; rel0 = '模型/' + stem + ' (' + (seq0++) + ').html'; }
+        }
+        it.path = rel0; it.file = rel0; commit();
+        toast('已写入「' + rel0 + '」并关联');
+      } catch (e) { toast('写入失败：' + ((e && e.message) || e)); }
+      return;
+    }
     var root = await Promise.resolve(rootP !== undefined ? rootP : pickerRoot());
     if (!root) return;
     try {
@@ -3089,7 +3145,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
       if (overlay) overlay.hidden = true;
       if (!relevant(e)) { toast('请拖入 HTML 文件或包含 HTML 的项目文件夹'); return; }
       var dt = e.dataTransfer;
-      var rootP = pickerRoot(false); // 拖入绝不弹原生目录授权框，无静默权限则先存本机库
+      var rootP = localWrite ? Promise.resolve(null) : pickerRoot(false); // 本地服务直写；file:// 拖入绝不弹授权框
       extractDropData(dt).then(function (data) { return Promise.all([rootP, data]); }).then(function (pair) {
         return quickAddData(pair[1], { root: pair[0] });
       }).catch(function (err) { toast('添加失败：' + ((err && err.message) || err)); });
@@ -3144,10 +3200,15 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     openModal(html, { select: false });
     var writeChk = $('afWriteChk');
     if (writeChk) writeChk.checked = false;
-    silentRootHandle().then(function (h) {
+    detectLocalServer().then(function (ok) {
       var t = $('afWriteTxt');
-      if (h) { if (writeChk) writeChk.checked = true; if (t) t.textContent = '已记住库文件夹，自动写入'; }
-      else if (t) t.textContent = '不弹窗先存本机库；勾选后需选一次目录';
+      if (ok) {
+        if (writeChk) { writeChk.checked = true; writeChk.disabled = true; }
+        if (t) t.textContent = '本地服务直写库文件夹，无需选目录';
+      } else silentRootHandle().then(function (h) {
+        if (h) { if (writeChk) writeChk.checked = true; if (t) t.textContent = '已记住库文件夹，自动写入'; }
+        else if (t) t.textContent = '不弹窗先存本机库；勾选后需选一次目录';
+      });
     });
     var shell = modalEl.querySelector('.af-shell');
     var drop = $('afDrop'), fileEl = $('afFile'), folderEl = $('afFolder'), sel = $('afSelected');
@@ -3242,12 +3303,12 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
       var chosenCat = catEl.value;
       if (chosenCat === '__new_uncat__') chosenCat = ensureUncatCat().id;
       var write = !customPath && $('afWriteChk') ? !!$('afWriteChk').checked : false;
-      var root = write && $('afWriteChk') && $('afWriteChk').checked ? pickerRoot(true) : Promise.resolve(null); // 仅显式勾选才弹目录选择框
+      var root = write ? (localWrite ? Promise.resolve(null) : ($('afWriteChk') && $('afWriteChk').checked ? pickerRoot(true) : Promise.resolve(null))) : Promise.resolve(null);
       var b = await Promise.resolve(root);
       var added = [];
       for (var i = 0; i < bundles.length; i++) {
         var x = bundles[i];
-        var wr = b ? await writeBundle(x, b) : { path: '', written: false };
+        var wr = (b || localWrite) ? await writeBundle(x, b) : { path: '', written: false };
         var blobKey = '', path = customPath && bundles.length === 1 ? customPath : (wr.written && wr.path ? wr.path : '');
         if (!path) {
           blobKey = 'addon_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
@@ -4673,6 +4734,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
   readSideWidth();
   setSideOpen(window.innerWidth > 860);
   loadRootHandle();
+  detectLocalServer();
   bind();
   renderAll();
   syncChrome();
@@ -4692,6 +4754,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     draftKey: function () { return draftKey; },
     externalLoaded: useExt,
      saveDraft: saveDraft, saveNow: saveNow, saveShare: saveNow,
+    localServer: function () { return localWrite; },
     saveAndSync: saveAndSync, pullCloudLatest: pullCloudLatest, newestScheme: newestScheme,
     exportJson: exportJson, importJson: importJson, exportSingleHTML: exportSingleHTML,
     configText: configText, confirmOverwrite: confirmOverwrite,
