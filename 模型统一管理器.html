@@ -535,6 +535,40 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ver-btn:disabled{opacity:.6;cursor:wait}
 .ver-btn.has-update{border-color:var(--amber-line);background:var(--amber-soft);color:var(--amber-ink)}
 </style>
+<style id="v27">
+.upd-top{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin-bottom:12px}
+.upd-ver-col{flex:1;display:flex;flex-direction:column;gap:2px}
+.upd-ver-col span{font-size:11px;color:var(--muted)}
+.upd-ver-col b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.upd-ver-col b.upd-new{color:var(--teal-deep)}
+.upd-arrow{color:var(--faint);font-size:15px}
+.upd-notes{font-size:12.5px;line-height:1.65;color:var(--ink2);margin-bottom:12px}
+.upd-notes .upd-date{color:var(--muted);font-size:11.5px;margin-top:3px}
+.upd-overall{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.upd-overall-bar{flex:1;height:6px;border-radius:99px;background:var(--surface3);overflow:hidden}
+.upd-overall-bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--blue);transition:width .25s}
+.upd-overall-bar.ok>i{background:#10b981}
+.upd-overall-bar.err>i{background:var(--red)}
+.upd-overall-txt{font-size:11.5px;color:var(--muted);white-space:nowrap;max-width:58%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.upd-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.upd-step{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;flex-wrap:wrap}
+.upd-step .upd-dot{width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:1.5px solid var(--line2);color:var(--faint);font-size:10px;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:800}
+.upd-step .upd-tx{flex:1;min-width:130px;display:flex;flex-direction:column;line-height:1.4}
+.upd-step .upd-tx b{font-size:12.5px;color:var(--ink2);font-weight:700}
+.upd-step .upd-detail{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.upd-bar{width:100%;height:4px;border-radius:99px;background:var(--surface3);overflow:hidden;display:none}
+.upd-bar>i{display:block;height:100%;width:0;border-radius:99px;background:var(--blue);transition:width .2s}
+.upd-step.run{border-color:var(--blue-line);background:#f8fbff}
+.upd-step.run .upd-dot{border-color:var(--blue);color:var(--blue);animation:upd-spin 1s linear infinite}
+.upd-step.run .upd-bar{display:block}
+.upd-step.ok .upd-dot{border-color:#10b981;background:#10b981;color:#fff}
+.upd-step.err{border-color:#fecaca;background:var(--red-soft)}
+.upd-step.err .upd-dot{border-color:var(--red);background:var(--red);color:#fff}
+.upd-step.err .upd-detail{color:var(--red)}
+.upd-step.skip{opacity:.55}
+.upd-tip{font-size:11.5px;color:var(--muted);line-height:1.6;background:var(--surface2);border-radius:9px;padding:8px 11px;margin-top:11px}
+@keyframes upd-spin{to{transform:rotate(360deg)}}
+</style>
 </head><body><div class="app">
 <div class="side-mask" id="sideMask" aria-hidden="true"></div>
 <aside class="side" id="side">
@@ -551,7 +585,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="crumb" id="crumb"><b>总览</b></div>
     <div class="actions"><button class="iconbtn hidden" id="btnReload" type="button">刷新</button>
     <button class="iconbtn pri hidden" id="btnOpen" type="button">新窗口 ↗</button>
-    <button class="iconbtn ver-btn" id="btnUpdate" type="button" title="检查并一键更新到 GitHub 最新版">v26 ↻</button>
+    <button class="iconbtn ver-btn" id="btnUpdate" type="button" title="检查并一键更新到 GitHub 最新版">v27 ↻</button>
     <button class="iconbtn pri" id="btnSync" type="button" title="小组同步：拉取默认 / 发布默认 / 个人方案">☁ 同步</button><button class="iconbtn" id="btnSave" type="button" title="保存到本机 / 导出分享版">保存 ▾</button></div></div>
   <div class="stage"><div id="overview">
     <div class="hero"><h2>全部模型与工具</h2><div class="hero-nums"><b id="statItems2">26</b> 项 · <b id="statCats2">7</b> 分类</div><button class="fold-all" id="btnFoldAll" type="button" title="折叠或展开正文所有分类">▾ 全部折叠</button></div>
@@ -562,7 +596,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </div></main></div>
 <script>window.__SHELL_CFG__ = {"mode":"A","uid":"cc-lib-20261225-base","cats":[{"id":"c1","name":"模型-做供需模型","icon":"📦","short":"做供需模型"},{"id":"c2","name":"模型-！做统计报表变革","icon":"📊","short":"！做统计报表变革"},{"id":"c3","name":"模型-10-22 汇报完整材料 demo","icon":"🚨","short":"10-22 汇报"},{"id":"c4","name":"模型-发货单与发运审批流","icon":"🚚","short":"发货单与发运审批"},{"id":"c5","name":"模型-混凝土链三单样表","icon":"📋","short":"混凝土链三单样表"},{"id":"c6","name":"工具-本地网页工具（最新版）","icon":"🛠️","short":"本地网页工具"},{"id":"c7","name":"展示-规程图解与汇报","icon":"📚","short":"规程图解与汇报"}],"items":[{"id":1,"cat":"c1","title":"V3-供需闭环版","origTitle":"V3-供需闭环版","dt":"2026-10-22","ev":"V3-供需闭环版/assets/data.js（2026-10-22 10:52 创建）","size":165474,"desc":"需求—库存—采购闭环，MRP 按需排采与齐套匹配度对照，原项目含 PRD/测试。","file":"01_V3-供需闭环版-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/01_V3-供需闭环版.html","thumb":"缩略图/1.jpg","addon":0,"blobKey":""},{"id":2,"cat":"c1","title":"V2-齐套校验版","origTitle":"V2-齐套校验版","dt":"2026-10-22","ev":"V2-齐套校验版/assets/data.js（2026-10-22 01:03 创建）","size":224255,"desc":"按浇筑计划校验八种原材料齐套情况，定位缺口与短边约束。","file":"02_V2-齐套校验版-单文件展示版.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/02_V2-齐套校验版.html","thumb":"缩略图/2.jpg","addon":0,"blobKey":""},{"id":3,"cat":"c1","title":"混凝土原材料库存供需校验模型 · 驾驶舱版 V2","origTitle":"混凝土原材料库存供需校验模型 · 驾驶舱版 V2","dt":"2026-10-14","ev":"最早版本：混凝土原材料库存供需校验模型-DemoV1.html（2026-10-14 12:45 创建）","size":517925,"desc":"原材料库存与供需校验驾驶舱版 V2，一屏掌握库存与缺口态势。","file":"03_混凝土原材料库存供需校验模型-驾驶舱版V2.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/03_混凝土原材料库存供需校验模型 · 驾驶舱版 V2.html","thumb":"缩略图/3.jpg","addon":0,"blobKey":""},{"id":4,"cat":"c1","title":"混凝土浇筑计划预测模型 · Demo","origTitle":"混凝土浇筑计划预测模型 · Demo","dt":"2026-10-16","ev":"混凝土浇筑计划预测模型-Demo.html / _predict_template.html（2026-10-16 15:46 创建）","size":197209,"desc":"基于浇筑计划与配合比的未来需求预测演示。","file":"04_混凝土浇筑计划预测模型-Demo.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/04_混凝土浇筑计划预测模型 · Demo.html","thumb":"缩略图/4.jpg","addon":0,"blobKey":""},{"id":5,"cat":"c2","title":"混凝土链统计报表变革-V1.1","origTitle":"混凝土链统计报表变革-V1.1","dt":"2026-10-26","ev":"模型-!做统计报表变革/scripts/dump_ia_32.py（10:54）；V1.html 14:59、V1.1.html 22:57","size":243619,"desc":"混凝土链统计报表体系变革方案 V1.1，展示报表口径与流程重构。","file":"05_混凝土链统计报表变革-V1.1.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/05_混凝土链统计报表变革-V1.1.html","thumb":"缩略图/5.jpg","addon":0,"blobKey":""},{"id":6,"cat":"c3","title":"混凝土链预警模型 · 交互原型 V1.0","origTitle":"混凝土链预警模型 · 交互原型 V1.0","dt":"2026-10-22","ev":"混凝土链预警模型/prototype/index.html（2026-10-22 08:41 创建）","size":88950,"desc":"8 大环节 52 条规则、态势大屏与预警处置闭环交互原型 V1.0。","file":"06_混凝土链预警模型-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/06_混凝土链预警模型 · 交互原型 V1.0.html","thumb":"缩略图/6.jpg","addon":0,"blobKey":""},{"id":7,"cat":"c3","title":"配合比报告审查系统","origTitle":"配合比报告审查系统","dt":"2026-10-20","ev":"最早版本：10-20 看亚伟同事demo…/配合比报告审查系统（单文件版）.html（16:47）","size":117372,"desc":"配合比报告智能审查系统单文件版，展示规则校核与结论输出。","file":"07_配合比报告审查系统（单文件版）.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/07_配合比报告审查系统.html","thumb":"缩略图/7.jpg","addon":0,"blobKey":""},{"id":8,"cat":"c3","title":"视频坍落度监控","origTitle":"视频坍落度监控","dt":"2026-10-22","ev":"视频坍落度监控/index.html、manage.html、shelf.html（2026-10-22 08:41 创建）","size":14305298,"desc":"视频坍落度检测、试块货架复核与素材管理三视图，内嵌 4 段压缩视频。","file":"08_视频坍落度监控-单文件展示版.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/08_视频坍落度监控.html","thumb":"缩略图/8.jpg","addon":0,"blobKey":""},{"id":9,"cat":"c4","title":"混凝土发运审批流","origTitle":"混凝土发运审批流","dt":"2026-12-21","ev":"混凝土发运审批流-本地演示包/混凝土发运审批流.html（2026-12-21 19:48 创建）","size":345760,"desc":"发货单到审批流的本地演示包，含 4 个业务表单与汇报大屏。","file":"09_混凝土发运审批流-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/09_混凝土发运审批流.html","thumb":"缩略图/9.jpg","addon":0,"blobKey":""},{"id":10,"cat":"c4","title":"混凝土发运数据流转 · 汇报大屏","origTitle":"混凝土发运数据流转 · 汇报大屏","dt":"2026-12-21","ev":"混凝土发运数据流转-汇报大屏.html（2026-12-21 20:03 创建；汇总表记 12-22）","size":64499,"desc":"混凝土发运数据在各系统间的流转全景汇报大屏。","file":"10_混凝土发运数据流转-汇报大屏.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/10_混凝土发运数据流转 · 汇报大屏.html","thumb":"缩略图/10.jpg","addon":0,"blobKey":""},{"id":11,"cat":"c4","title":"混凝土发货单-1218","origTitle":"混凝土发货单-1218","dt":"2026-12-15","ev":"最早版本名：混凝土发货单-12月15日-V0.11.html；1218 版 2026-12-18 创建","size":485167,"desc":"混凝土发货单表单（1218 版）所见即所得填写演示。","file":"11_混凝土发货单-1218.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/11_混凝土发货单-1218.html","thumb":"缩略图/11.jpg","addon":0,"blobKey":""},{"id":12,"cat":"c4","title":"发货单签收 · 移动端原型","origTitle":"发货单签收 · 移动端原型","dt":"2026-11-27","ev":"11-27 采购技术规格书+demo/发货单签收 mobile_demo.html（2026-11-27 10:15 创建）","size":1617267,"desc":"发货单签收移动端原型，适配一线现场手机操作。","file":"12_发货单签收 mobile_demo.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/12_发货单签收 · 移动端原型.html","thumb":"缩略图/12.jpg","addon":0,"blobKey":""},{"id":13,"cat":"c5","title":"混凝土链三单样表","origTitle":"混凝土链三单样表","dt":"2026-12-10","ev":"混凝土链三单样表/03-混凝土配合比确认单.html（2026-12-10 16:18 创建，最早一份）","size":174072,"desc":"三单样表联动：浇筑计划、发货单、签收单自动带入与 AI 校核。","file":"13_混凝土链三单样表-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/13_混凝土链三单样表.html","thumb":"缩略图/13.jpg","addon":0,"blobKey":""},{"id":14,"cat":"c6","title":"配合比校核","origTitle":"配合比校核","dt":"2026-12-02","ev":"项目工具-通用文件规则提取/docs/specs/2026-12-02-mixcheck-design.md（11:29 创建）","size":20989417,"desc":"配合比校核本地工具，单文件离线可用（20MB 内嵌数据）。","file":"14_配合比校核-单文件.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/14_配合比校核.html","thumb":"缩略图/14.jpg","addon":0,"blobKey":""},{"id":15,"cat":"c6","title":"混凝土配合比智能校验审核系统","origTitle":"混凝土配合比智能校验审核系统","dt":"2026-11-13","ev":"使用说明.md 整理日期 2026-11-13；最早任务 20261113-122113-8ddbb1（源码 11-18 归档）","size":12861067,"desc":"本地 OCR + 结构化字段抽取 + 可编辑规则引擎，内置两份真实样例报告。","file":"15_混凝土配合比智能校验审核系统-单文件展示版.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/15_混凝土配合比智能校验审核系统.html","thumb":"缩略图/15.jpg","addon":0,"blobKey":""},{"id":16,"cat":"c6","title":"原材料比对 · 试验大纲合规校核","origTitle":"原材料比对 · 试验大纲合规校核","dt":"2026-11-28","ev":"工具-原材料比对试验大纲/docs/.../2026-11-28-原材料比对试验大纲-design.md（18:06）","size":21783861,"desc":"检测报告 × 试验大纲合规校核，16 份资料、35 个规则库、85 张页图。","file":"16_原材料比对试验大纲-单文件展示版.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/16_原材料比对 · 试验大纲合规校核.html","thumb":"缩略图/16.jpg","addon":0,"blobKey":""},{"id":17,"cat":"c6","title":"文档脱敏工具","origTitle":"文档脱敏工具","dt":"2026-10-29","ev":"工具-PDF脱敏/README.md（2026-10-29 17:27 创建）；web/index.html 10-30 11:09","size":5906039,"desc":"PDF/Word/PPT 文档脱敏工具，内置 4 条真实历史任务与 109 条实体库。","file":"17_文档脱敏工具-单文件展示版.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/17_文档脱敏工具.html","thumb":"缩略图/17.jpg","addon":0,"blobKey":""},{"id":18,"cat":"c7","title":"混凝土供应链规定 · 第12章 多方互动逻辑图","origTitle":"混凝土供应链规定 · 第12章 多方互动逻辑图","dt":"2026-10-28","ev":"混凝土供应链规定-第12章-多方互动逻辑图-20261028.html（2026-10-28 11:04 创建）","size":185621,"desc":"《混凝土供应链管理规定》第 12 章多方互动逻辑图。","file":"18_混凝土供应链规定-第12章-多方互动逻辑图-20261028.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/18_混凝土供应链规定 · 第12章 多方互动逻辑图.html","thumb":"缩略图/18.jpg","addon":0,"blobKey":""},{"id":19,"cat":"c7","title":"混凝土链管理规定 · 一页读懂","origTitle":"混凝土链管理规定 · 一页读懂","dt":"2026-10-16","ev":"最早版本：混凝土链管理规定-一页读懂-20261016-105841.html（16:12；160621 版 16:06 创建）","size":140977,"desc":"一页读懂混凝土链管理规定，面向一线的可视化速览。","file":"19_混凝土链管理规定-一页读懂-20261016-160621.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/19_混凝土链管理规定 · 一页读懂.html","thumb":"缩略图/19.jpg","addon":0,"blobKey":""},{"id":20,"cat":"c7","title":"K0 风格页 · 六维对比","origTitle":"K0 风格页 · 六维对比","dt":"2026-11-09","ev":"最早版本：11-5 !小组最新成果/中间文件/对照页_新数智化系统vs智慧工地V1.html（09:08）","size":11021,"desc":"K0 风格页六维对比展示。","file":"20_K0风格页_六维对比.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/20_K0 风格页 · 六维对比.html","thumb":"缩略图/20.jpg","addon":0,"blobKey":""},{"id":21,"cat":"c7","title":"智慧工地怎么看 · 答疑（第 2 批）","origTitle":"智慧工地怎么看 · 答疑（第 2 批）","dt":"2026-11-05","ev":"第1批：！2智慧工地/_智慧工地答疑输出/智慧工地怎么看_答疑.html（14:34）；第2批 19:15","size":36535,"desc":"智慧工地怎么看 · 第 2 批答疑。","file":"21_智慧工地怎么看_答疑_第2批.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/21_智慧工地怎么看 · 答疑（第 2 批）.html","thumb":"缩略图/21.jpg","addon":0,"blobKey":""},{"id":22,"cat":"c7","title":"从表证单书到逻辑数据实体 V2","origTitle":"从表证单书到逻辑数据实体 V2","dt":"2026-12-18","ev":"12-18 本周总结/从表证单书到逻辑数据实体-V2.html（2026-12-18 11:13 创建）","size":103501,"desc":"从表证单书到逻辑数据实体 V2，数据结构化梳理成果。","file":"22_从表证单书到逻辑数据实体-V2.html","order":4,"pinned":0,"pinAt":0,"tags":[],"path":"模型/22_从表证单书到逻辑数据实体 V2.html","thumb":"缩略图/22.jpg","addon":0,"blobKey":""},{"id":23,"cat":"c7","title":"混凝土链指标层级示意图","origTitle":"混凝土链指标层级示意图","dt":"2026-12-18","ev":"12-18 本周总结/混凝土链指标层级示意图.html（2026-12-18 11:13 创建）","size":10235,"desc":"混凝土链指标层级示意图。","file":"23_混凝土链指标层级示意图.html","order":5,"pinned":0,"pinAt":0,"tags":[],"path":"模型/23_混凝土链指标层级示意图.html","thumb":"缩略图/23.jpg","addon":0,"blobKey":""},{"id":24,"cat":"c7","title":"AE 系统关系图 · 示意图","origTitle":"AE 系统关系图 · 示意图","dt":"2026-11-11","ev":"AE系统关系图-示意图.html（2026-11-11 10:54 创建）","size":12404,"desc":"AE 系统关系图示意图。","file":"24_AE系统关系图-示意图.html","order":6,"pinned":0,"pinAt":0,"tags":[],"path":"模型/24_AE 系统关系图 · 示意图.html","thumb":"缩略图/24.jpg","addon":0,"blobKey":""},{"id":25,"cat":"c7","title":"核电建造事件与权威统计 2020–2025","origTitle":"核电建造事件与权威统计 2020–2025","dt":"2026-10-29","ev":"10-29 经验反馈/核电建造事件与权威统计_2020-2025.html（2026-10-29 16:25 创建）","size":37487,"desc":"核电建造事件与权威统计 2020–2025 数据可视化。","file":"25_核电建造事件与权威统计_2020-2025.html","order":7,"pinned":0,"pinAt":0,"tags":[],"path":"模型/25_核电建造事件与权威统计 2020–2025.html","thumb":"缩略图/25.jpg","addon":0,"blobKey":""},{"id":26,"cat":"c7","title":"混凝土供应链质量管理场景梳理专家研讨会纪要","origTitle":"混凝土供应链质量管理场景梳理专家研讨会纪要","dt":"2026-10-27","ev":"研讨会纪要 md（15:27）与 转换-…专家研讨会纪要_20261026.html（15:59 创建）","size":32274,"desc":"混凝土供应链质量管理场景梳理专家研讨会纪要。","file":"26_转换-混凝土供应链质量管理场景梳理专家研讨会纪要_20261026.html","order":8,"pinned":0,"pinAt":0,"tags":[],"path":"模型/26_混凝土供应链质量管理场景梳理专家研讨会纪要.html","thumb":"缩略图/26.jpg","addon":0,"blobKey":""}],"savedAt":1798187049624,"pureManager":1};</script><script>(function () {
   'use strict';
-  window.__APP_VERSION__ = 'v26'; // 一键更新时用于校验下载内容
+  window.__APP_VERSION__ = 'v27'; // 一键更新时用于校验下载内容
   var CFG = window.__SHELL_CFG__ || {};
   var EXT = window.__LIB_LAYOUT__ || null;
   var LS_PREFIX = 'cc_lib_layout_v1::';
@@ -3012,13 +3046,42 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     });
     window.addEventListener('resize', function () { applySideWidth(curW); });
   }
-  // ───────────── 版本与一键自更新（GitHub 公开仓库） ─────────────
-  var APP_VERSION = 'v26';
+  // ───────────── 版本与一键自更新（GitHub 公开仓库 · 分步进度） ─────────────
+  var APP_VERSION = 'v27';
   var UPDATE_REPO = 'LiuZhihao888/model-manager';
   var UPDATE_RAW = 'https://raw.githubusercontent.com/' + UPDATE_REPO + '/main/';
+  var pendingUpdate = null;
   function renderVersionBadge() {
     var b = $('btnUpdate');
-    if (b) { b.textContent = APP_VERSION + ' ↻'; b.classList.remove('has-update'); }
+    if (b) { b.textContent = APP_VERSION + ' ↻'; b.classList.remove('has-update'); b.title = '打开更新中心，检查并一键更新到 GitHub 最新版'; }
+  }
+  function updPaint() { return new Promise(function (r) { setTimeout(r, 30); }); }
+  function updStep(n, status, detail, pct) {
+    var li = modalEl.querySelector('.upd-step[data-step="' + n + '"]');
+    if (!li) return;
+    li.classList.remove('wait', 'run', 'ok', 'err', 'skip');
+    li.classList.add(status);
+    var dot = li.querySelector('.upd-dot');
+    if (dot) dot.textContent = status === 'ok' ? '✓' : status === 'err' ? '✕' : status === 'run' ? '◌' : status === 'skip' ? '–' : String(n);
+    var dt = li.querySelector('.upd-detail');
+    if (dt && detail !== undefined) dt.textContent = detail;
+    if (typeof pct === 'number') {
+      var bar = li.querySelector('.upd-bar>i');
+      if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    }
+    var allBar = modalEl.querySelector('.upd-overall-bar>i');
+    var overall = modalEl.querySelector('.upd-overall-bar');
+    var allTxt = modalEl.querySelector('.upd-overall-txt');
+    if (allBar && overall && allTxt) {
+      var p = 0, tone = '';
+      if (status === 'err') { p = 100; tone = 'err'; allTxt.textContent = detail || '更新失败'; }
+      else if (n === 1) { p = status === 'run' ? 8 : status === 'ok' ? 25 : 0; if (status === 'ok') allTxt.textContent = '已连接 GitHub'; else if (status === 'run') allTxt.textContent = '正在检查版本…'; }
+      else if (n === 2) { p = 25 + (status === 'ok' ? 50 : (pct || 0) * 0.5); allTxt.textContent = detail || (status === 'run' ? '正在下载…' : '等待下载'); }
+      else if (n === 3) { p = status === 'ok' ? 88 : status === 'run' ? 80 : 75; allTxt.textContent = status === 'ok' ? '校验通过' : (detail || '等待校验'); }
+      else if (n === 4) { p = status === 'ok' ? 100 : status === 'run' ? 94 : 88; allTxt.textContent = status === 'ok' ? '更新完成' : (detail || '等待写入'); }
+      overall.classList.remove('ok', 'err'); if (tone) overall.classList.add(tone);
+      allBar.style.width = p + '%';
+    }
   }
   function sha256Hex(txt) {
     if (!window.crypto || !crypto.subtle || typeof TextEncoder !== 'function') return Promise.resolve('');
@@ -3026,51 +3089,111 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
     }).catch(function () { return ''; });
   }
-  async function checkUpdate(manual) {
-    var b = $('btnUpdate');
-    if (b) { b.disabled = true; b.textContent = '检查中…'; }
+  function updOverall(txt, pct, tone) {
+    var bar = modalEl.querySelector('.upd-overall-bar'), fill = modalEl.querySelector('.upd-overall-bar>i'), tx = modalEl.querySelector('.upd-overall-txt');
+    if (!bar || !fill || !tx) return;
+    bar.classList.remove('ok', 'err'); if (tone) bar.classList.add(tone);
+    fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    tx.textContent = txt;
+  }
+  function updBtn(label, enabled) {
+    var ok = modalEl.querySelector('#updOk');
+    if (!ok) return;
+    if (label) ok.textContent = label;
+    ok.hidden = !enabled;
+    ok.disabled = !enabled;
+  }
+  function renderUpdateModal(v, latestErr) {
+    var tb = modalEl.querySelector('.upd-latest');
+    var notes = modalEl.querySelector('.upd-notes');
+    if (tb) { tb.textContent = latestErr ? '检查失败' : (v ? String(v.version) : '未知'); tb.classList.toggle('upd-new', !!v && v.version !== APP_VERSION); }
+    if (notes) {
+      if (latestErr) notes.innerHTML = '<span style="color:var(--red)">' + esc(latestErr) + '</span>';
+      else if (v && v.version !== APP_VERSION) notes.innerHTML = '<b>本次更新说明</b><br>' + esc(String(v.notes || '程序优化与问题修复')) + (v.date ? '<div class="upd-date">发布日期：' + esc(v.date) + '</div>' : '');
+      else notes.innerHTML = '<b>✓ 已是最新版 ' + esc(APP_VERSION) + '</b><br>当前程序与 GitHub 发布版一致，无需更新。';
+    }
+  }
+  async function checkUpdateFlow() {
+    updStep(1, 'run', '正在连接 GitHub…');
+    await updPaint();
     try {
       var r = await fetchT(UPDATE_RAW + 'version.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       var v = await r.json();
       var latest = String(v && v.version || '').trim();
       if (!latest) throw new Error('版本信息无效');
-      renderVersionBadge();
-      if (latest === APP_VERSION) { if (manual) toast('已是最新版 ' + APP_VERSION); return; }
-      if (b) b.classList.add('has-update');
-      var notes = String(v.notes || '').slice(0, 300);
-      var html = modalHead('⬆', '发现新版本 ' + latest) +
-        '<div class="modal-b cf-text">当前 ' + esc(APP_VERSION) + ' → 最新 ' + esc(latest) +
-        (v.date ? '<br>发布日期：' + esc(v.date) : '') +
-        (notes ? '<br>' + esc(notes) : '') +
-        '<br><br>仅替换管理器程序（约 200KB），不影响你的分类、标签和 26 个模型文件。</div>' +
-        '<div class="modal-f"><button class="btn" type="button" data-close>稍后</button>' +
-        '<button class="btn pri" type="button" id="updOk">一键更新</button></div>';
-      openModal(html, { select: false });
-      modalEl.querySelector('#updOk').onclick = function () { closeModal(); applyUpdate(v); };
+      updStep(1, 'ok', '已获取 ' + latest);
+      renderUpdateModal(v, null);
+      var b = $('btnUpdate');
+      if (latest === APP_VERSION) {
+        for (var k = 2; k <= 4; k++) updStep(k, 'skip', '无需执行');
+        updOverall('✓ 已是最新版 ' + latest, 100, 'ok');
+        updBtn('重新检查', true);
+        if (b) { b.classList.remove('has-update'); renderVersionBadge(); }
+        pendingUpdate = null;
+      } else {
+        for (var k2 = 2; k2 <= 4; k2++) updStep(k2, 'wait', '等待中');
+        pendingUpdate = v;
+        updBtn('一键更新到 ' + latest, true);
+        if (b) { b.classList.add('has-update'); b.title = '发现新版本 ' + latest + '，点击查看更新中心'; }
+      }
+      return v;
     } catch (e) {
-      renderVersionBadge();
-      if (manual) toast('检查更新失败：' + ((e && e.message) || e));
-    } finally {
-      if (b) { b.disabled = false; if (!b.classList.contains('has-update')) renderVersionBadge(); }
+      var msg = (e && e.message) || String(e);
+      updStep(1, 'err', msg);
+      updOverall('检查失败', 100, 'err');
+      renderUpdateModal(null, '无法获取版本信息：' + msg + '。请检查网络后点「重试」。');
+      updBtn('重新检查', true);
+      pendingUpdate = null;
+      return null;
     }
   }
-  async function applyUpdate(v) {
-    var b = $('btnUpdate');
-    if (b) { b.disabled = true; b.textContent = '下载中…'; }
+  async function applyUpdateFlow(v) {
+    updBtn('更新中…', false);
+    updStep(2, 'run', '准备下载…', 0);
+    await updPaint();
     try {
       var url = String(v.url || (UPDATE_RAW + encodeURI('模型统一管理器.html')));
       var r = await fetchT(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error('下载失败 HTTP ' + r.status);
-      var txt = await r.text();
+      var total = Number(r.headers && r.headers.get && r.headers.get('content-length')) || 0;
+      var txt = '';
+      if (r.body && typeof r.body.getReader === 'function') {
+        var reader = r.body.getReader(), chunks = [], got = 0;
+        while (true) {
+          var chunk = await reader.read();
+          if (chunk.done) break;
+          chunks.push(chunk.value);
+          got += chunk.value.length;
+          var pct = total ? Math.min(99, Math.round(got / total * 100)) : Math.min(99, Math.round(got / 204800));
+          var detail = '已下载 ' + (got / 1024).toFixed(0) + ' KB' + (total ? ' / ' + (total / 1024).toFixed(0) + ' KB（' + pct + '%）' : '');
+          updStep(2, 'run', detail, pct);
+          await updPaint();
+        }
+        var all = new Uint8Array(got), pos = 0;
+        chunks.forEach(function (c) { all.set(c, pos); pos += c.length; });
+        txt = new TextDecoder('utf-8').decode(all);
+      } else {
+        txt = await r.text();
+        updStep(2, 'run', '已下载 ' + (txt.length / 1024).toFixed(0) + ' KB', 100);
+      }
       if (txt.indexOf('window.__APP_VERSION__') < 0 || txt.length < 20000) throw new Error('文件内容异常，已取消更新');
+      updStep(2, 'ok', '下载完成（' + (txt.length / 1024).toFixed(0) + ' KB）', 100);
+
+      updStep(3, 'run', '正在计算 SHA-256…');
+      await updPaint();
       if (v.sha256) {
         var h = await sha256Hex(txt);
-        if (h && h.toLowerCase() !== String(v.sha256).toLowerCase()) throw new Error('校验值不匹配，已取消更新');
+        if (h && h.toLowerCase() !== String(v.sha256).toLowerCase()) throw new Error('SHA-256 校验值不匹配，已阻止写入');
       }
+      updStep(3, 'ok', v.sha256 ? 'SHA-256 校验通过' : '格式校验通过');
+
+      updStep(4, 'run', '准备写入本地文件…');
+      await updPaint();
       var saved = false;
       if (typeof window.showSaveFilePicker === 'function') {
         try {
+          updStep(4, 'run', '请在保存框中选中当前「模型统一管理器.html」');
           var handle = await window.showSaveFilePicker({
             suggestedName: '模型统一管理器.html',
             types: [{ description: '模型统一管理器', accept: { 'text/html': ['.html'] } }]
@@ -3080,21 +3203,54 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
           await w.close();
           saved = true;
         } catch (e) {
-          if (e && e.name === 'AbortError') { toast('已取消更新'); return; }
+          if (e && e.name === 'AbortError') {
+            updStep(4, 'err', '已取消保存，未改动文件');
+            updBtn('重新更新', true);
+            return;
+          }
         }
       }
       if (saved) {
+        updStep(4, 'ok', '已写入，正在重新载入…');
         toast('已更新到 ' + v.version + '，正在重新载入…');
-        setTimeout(function () { location.reload(); }, 600);
+        setTimeout(function () { location.reload(); }, 700);
       } else {
         triggerDownload(new Blob([txt], { type: 'text/html;charset=utf-8' }), '模型统一管理器_' + v.version + '.html');
-        toast('已下载 ' + v.version + '，请覆盖原「模型统一管理器.html」后刷新');
+        updStep(4, 'ok', '已下载新版，请覆盖原文件后刷新');
+        var tip = modalEl.querySelector('.upd-tip');
+        if (tip) tip.textContent = '当前浏览器不支持直接写入本地文件：已自动下载「模型统一管理器_' + v.version + '.html」，请用它覆盖原「模型统一管理器.html」，然后刷新页面即可生效。';
+        updBtn('重新检查', true);
       }
     } catch (e) {
-      toast('更新失败：' + ((e && e.message) || e));
-    } finally {
-      if (b) { b.disabled = false; renderVersionBadge(); }
+      var failedAt = (modalEl.querySelector('.upd-step.err') || modalEl.querySelector('.upd-step.run'));
+      updStep(failedAt ? Number(failedAt.getAttribute('data-step')) : 2, 'err', (e && e.message) || String(e));
+      updBtn('重试更新', true);
     }
+  }
+  function openUpdateCenter() {
+    var html = modalHead('⬆', '更新中心') +
+      '<div class="modal-b">' +
+      '<div class="upd-top"><div class="upd-ver-col"><span>当前版本</span><b>' + esc(APP_VERSION) + '</b></div>' +
+      '<div class="upd-arrow">→</div><div class="upd-ver-col"><span>GitHub 最新版</span><b class="upd-latest">检查中…</b></div></div>' +
+      '<div class="upd-notes"></div>' +
+      '<div class="upd-overall"><div class="upd-overall-bar"><i></i></div><span class="upd-overall-txt">准备中…</span></div>' +
+      '<ol class="upd-steps">' +
+      '<li class="upd-step wait" data-step="1"><i class="upd-dot">1</i><div class="upd-tx"><b>检查 GitHub 最新版本</b><span class="upd-detail">等待中</span></div></li>' +
+      '<li class="upd-step wait" data-step="2"><i class="upd-dot">2</i><div class="upd-tx"><b>下载新版程序</b><span class="upd-detail">等待中</span></div><div class="upd-bar"><i></i></div></li>' +
+      '<li class="upd-step wait" data-step="3"><i class="upd-dot">3</i><div class="upd-tx"><b>校验文件完整性（SHA-256）</b><span class="upd-detail">等待中</span></div></li>' +
+      '<li class="upd-step wait" data-step="4"><i class="upd-dot">4</i><div class="upd-tx"><b>写入并重新载入</b><span class="upd-detail">等待中</span></div></li>' +
+      '</ol>' +
+      '<div class="upd-tip">仅替换管理器程序（约 200KB），不影响「模型/」「缩略图/」及本机的分类、标签与草稿。</div>' +
+      '</div>' +
+      '<div class="modal-f"><button class="btn" type="button" data-close>关闭</button>' +
+      '<button class="btn pri" type="button" id="updOk" hidden>一键更新</button></div>';
+    openModal(html, { select: false });
+    modalEl.querySelector('#updOk').onclick = function () {
+      var target = pendingUpdate;
+      if (!target) { for (var k = 1; k <= 4; k++) updStep(k, 'wait', '等待中'); updBtn('检查中…', false); checkUpdateFlow(); }
+      else applyUpdateFlow(target);
+    };
+    checkUpdateFlow();
   }
 
   function bind() {
@@ -3117,7 +3273,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     $('btnOpen').onclick = openExternal;
     $('btnReload').onclick = function () { if (state.active) openItem(state.active); };
     $('btnToggleSide').onclick = function () { setSideOpen($('side').classList.contains('collapsed')); };
-    var bu = $('btnUpdate'); if (bu) bu.onclick = function () { checkUpdate(true); };
+    var bu = $('btnUpdate'); if (bu) bu.onclick = openUpdateCenter;
     var sm = $('sideMask'); if (sm) sm.addEventListener('click', function () { setSideOpen(false); });
     window.addEventListener('resize', function () {
       var m = $('sideMask');
@@ -3179,6 +3335,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   bind();
   renderAll();
   syncChrome();
+  renderVersionBadge();
   if (!isDirty()) pullCloudLatest(true).catch(function () {});
   var hm = String(location.hash || '').match(/^#item-(\d+)$/);
   try { history.replaceState({ mmItem: hm ? Number(hm[1]) : null }, '', location.pathname + location.search + (hm ? location.hash : '')); } catch (e) {}
