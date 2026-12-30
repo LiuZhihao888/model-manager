@@ -1,10 +1,10 @@
 {
-  "version": "v41",
+  "version": "v42",
   "date": "2026-12-30",
-  "notes": "拖入零弹窗直写：附本地启动器 BAT 免选文件夹写入自身目录；恢复 JS 页面真实首屏缩略图并保留沙箱隔离",
+  "notes": "文档合并精简；保留免选目录直写启动器与真实首屏缩略图",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "fcf114ccfb4953e4dcbf0d9ddb4c507ae1825ace0691523bb83c86b28ad65cbc",
+  "sha256": "d0ad96294185b9b7a6f480cd570c65e2045de45d9fe32d1a8ae5d28ee096c58c",
   "size": 303831,
   "minVersion": "v24"
 }
