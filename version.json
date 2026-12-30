@@ -4,7 +4,7 @@
   "notes": "更新中心增加分步进度、下载百分比与失败重试",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "6c31426abb844c852d42fc6a2ecb4ae5a0009bc705f8320bc099667f618180c0",
-  "size": 216532,
+  "sha256": "3725e451b3212e0996b06f34952d4403dad1cb8c71300fd862a23e1a8e9801e7",
+  "size": 216515,
   "minVersion": "v24"
 }
