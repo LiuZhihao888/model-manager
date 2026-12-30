@@ -3127,7 +3127,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       var b = $('btnUpdate');
       if (latest === APP_VERSION) {
         for (var k = 2; k <= 4; k++) updStep(k, 'skip', '无需执行');
-        updOverall('✓ 已是最新版 ' + latest, 100, 'ok');
+        updOverall('检查完成', 100, 'ok');
         updBtn('重新检查', true);
         if (b) { b.classList.remove('has-update'); renderVersionBadge(); }
         pendingUpdate = null;
