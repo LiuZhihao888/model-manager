@@ -1,10 +1,10 @@
 {
   "version": "v41",
   "date": "2026-12-30",
-  "notes": "拖入零弹窗：仅显式保存才选目录；恢复 JS 页面真实首屏缩略图并保留沙箱隔离",
+  "notes": "拖入零弹窗直写：附本地启动器 BAT 免选文件夹写入自身目录；恢复 JS 页面真实首屏缩略图并保留沙箱隔离",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "7765a844ff2917d00b44064d2c20540422b605e12a109f8db18216f5ed5df438",
-  "size": 300334,
+  "sha256": "fcf114ccfb4953e4dcbf0d9ddb4c507ae1825ace0691523bb83c86b28ad65cbc",
+  "size": 303831,
   "minVersion": "v24"
 }
