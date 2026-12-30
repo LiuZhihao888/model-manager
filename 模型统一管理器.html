@@ -3050,6 +3050,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   var APP_VERSION = 'v27';
   var UPDATE_REPO = 'LiuZhihao888/model-manager';
   var UPDATE_RAW = 'https://raw.githubusercontent.com/' + UPDATE_REPO + '/main/';
+  var UPDATE_API = 'https://api.github.com/repos/' + UPDATE_REPO + '/contents/';
+  async function fetchGithubFile(path) {
+    var u = UPDATE_API + encodeURI(path) + '?ref=main&t=' + Date.now();
+    var r = await fetchT(u, { cache: 'no-store' });
+    if (!r.ok) throw new Error('GitHub API HTTP ' + r.status);
+    var j = await r.json();
+    if (!j || typeof j.content !== 'string') throw new Error('仓库文件读取失败');
+    var bin = atob(j.content.replace(/\s/g, ''));
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(arr);
+  }
   var pendingUpdate = null;
   function renderVersionBadge() {
     var b = $('btnUpdate');
@@ -3117,9 +3129,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     updStep(1, 'run', '正在连接 GitHub…');
     await updPaint();
     try {
-      var r = await fetchT(UPDATE_RAW + 'version.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      var v = await r.json();
+      var v = JSON.parse(await fetchGithubFile('version.json'));
       var latest = String(v && v.version || '').trim();
       if (!latest) throw new Error('版本信息无效');
       updStep(1, 'ok', '已获取 ' + latest);
@@ -3184,7 +3194,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       await updPaint();
       if (v.sha256) {
         var h = await sha256Hex(txt);
-        if (h && h.toLowerCase() !== String(v.sha256).toLowerCase()) throw new Error('SHA-256 校验值不匹配，已阻止写入');
+        if (h && h.toLowerCase() !== String(v.sha256).toLowerCase()) {
+          // raw CDN 可能尚未刷新，自动改用 GitHub Contents API 重新获取
+          updStep(2, 'run', 'CDN 缓存未刷新，改用 GitHub API 重取…', 0);
+          await updPaint();
+          txt = await fetchGithubFile('模型统一管理器.html');
+          if (txt.indexOf('window.__APP_VERSION__') < 0 || txt.length < 20000) throw new Error('文件内容异常，已取消更新');
+          updStep(2, 'ok', 'API 下载完成（' + (txt.length / 1024).toFixed(0) + ' KB）', 100);
+          h = await sha256Hex(txt);
+          if (h && h.toLowerCase() !== String(v.sha256).toLowerCase()) throw new Error('SHA-256 校验值不匹配，已阻止写入');
+        }
       }
       updStep(3, 'ok', v.sha256 ? 'SHA-256 校验通过' : '格式校验通过');
 
