@@ -1,10 +1,10 @@
 {
-  "version": "v42",
-  "date": "2026-12-30",
-  "notes": "文档合并精简；保留免选目录直写启动器与真实首屏缩略图",
+  "version": "v43",
+  "date": "2026-12-31",
+  "notes": "新增统一新手引导：7 章覆盖各界面，首次自动弹出、顶栏与各弹窗一键直达、实操高亮演示",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "d0ad96294185b9b7a6f480cd570c65e2045de45d9fe32d1a8ae5d28ee096c58c",
-  "size": 303831,
+  "sha256": "588131215703a5caf47350c2c8f9f98ea6deac348a9b1dc7e07c16526352f551",
+  "size": 326723,
   "minVersion": "v24"
 }
