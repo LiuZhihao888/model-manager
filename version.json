@@ -1,10 +1,10 @@
 {
-  "version": "v26",
+  "version": "v27",
   "date": "2026-12-30",
-  "notes": "新增版本号与 GitHub 一键自更新；修复点击模型后鼠标返回键执行「返回总览」。",
+  "notes": "更新中心增加分步进度、下载百分比与失败重试",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "ed0b1fc7bf6dbbf8f44741c852b971343ae234fe80c4165854056e4db1b5680c",
-  "size": 206203,
+  "sha256": "6c31426abb844c852d42fc6a2ecb4ae5a0009bc705f8320bc099667f618180c0",
+  "size": 216532,
   "minVersion": "v24"
 }
