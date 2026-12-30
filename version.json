@@ -1,10 +1,10 @@
 {
-  "version": "v40",
+  "version": "v41",
   "date": "2026-12-30",
-  "notes": "全量体检修复：拖入浮层/弹窗关闭/保存持久化/缩略图沙箱隔离/更新中心校验",
+  "notes": "拖入零弹窗：仅显式保存才选目录；恢复 JS 页面真实首屏缩略图并保留沙箱隔离",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "05aaf8b3c4f0dd9f8a17fbb8bdb69a062137580545b5fea16fa8acb2f694474b",
-  "size": 299262,
+  "sha256": "7765a844ff2917d00b44064d2c20540422b605e12a109f8db18216f5ed5df438",
+  "size": 300334,
   "minVersion": "v24"
 }
