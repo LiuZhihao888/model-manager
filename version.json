@@ -1,10 +1,10 @@
 {
-  "version": "v48",
+  "version": "v49",
   "date": "2026-12-31",
-  "notes": "团队同步配置.js 默认带令牌；成员/管理员与管理员口令；启动只提醒不覆盖+红点，一键对齐；仅管理员可手动调序与推荐",
+  "notes": "团队同步配置.js 内置令牌打开即用；点 ★ 输管理员口令即可推荐；全界面文案与新手提示精简为每处 1 步",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "dc56f214cf5e5ae7e64808c54374a36f947e3d693faca1daedef4a64c2a8efc2",
-  "size": 339386,
+  "sha256": "fb5a345ba7d0df558f746d82376a4999692c6d8ab7b560f39523de557126e1b4",
+  "size": 337056,
   "minVersion": "v24"
 }
