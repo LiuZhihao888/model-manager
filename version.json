@@ -1,10 +1,10 @@
 {
-  "version": "v44",
+  "version": "v45",
   "date": "2026-12-31",
-  "notes": "修复新手引导遮罩关闭与实操高亮防穿透，完成 4 视口双模式深度排错",
+  "notes": "参考 Presenton 改为就地式操作提示：锚定真实按钮的 2-3 步气泡、顶栏与弹窗 ? 提示可随时回放，移除整页引导",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "70e5fcabe53ea6b98ce9ee5e18a5bd83fa9b733107c30e45ad71c79872fbb779",
-  "size": 327174,
+  "sha256": "486e7ed4df40c7a345dde180c2ae66beebb22f86cdff58b7e830fca78047aef2",
+  "size": 317577,
   "minVersion": "v24"
 }
