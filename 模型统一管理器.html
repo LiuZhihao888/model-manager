@@ -748,6 +748,29 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
   .modal .edx-left{border-right:0;border-bottom:1px solid var(--line)}
 }
 </style>
+<style id="edx-v50">
+/* v50 统一编辑：文件管理器式拖拽 / 多选 / 拖入分类 */
+.edx-item{position:relative}
+.edx-item-row{cursor:grab}
+.edx-item-row:active{cursor:grabbing}
+.edx-grip{flex:0 0 auto;color:#b6c3d3;font-size:12px;line-height:1;letter-spacing:-2px;cursor:grab;user-select:none;padding:2px 0}
+.edx-item:hover .edx-grip,.edx-item.editing .edx-grip{color:var(--blue)}
+.edx-item-sel{flex:0 0 14px;width:14px;height:14px;margin:0;accent-color:var(--blue);cursor:pointer;opacity:.38;transition:opacity .12s}
+.edx-item:hover .edx-item-sel,.edx-item.selected .edx-item-sel,.edx-item-sel:focus-visible{opacity:1}
+.edx-item.selected{border-color:var(--teal-line);background:var(--teal-soft)}
+.edx-item.dragging{opacity:.35}
+.edx-item.drop-before{box-shadow:0 -3px 0 var(--blue)}
+.edx-item.drop-after{box-shadow:0 3px 0 var(--blue)}
+.edx-list.drop-end{box-shadow:inset 0 -3px 0 var(--blue)}
+.edx-cat.drop-into,.edx-newcat.drop-into{outline:2px dashed var(--blue);outline-offset:-2px;background:var(--blue-soft)!important}
+#edxDragGhost{position:fixed;top:-1000px;left:-1000px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#1f2937;color:#fff;font:700 12.5px/1.2 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;box-shadow:0 8px 24px rgba(15,23,42,.25);pointer-events:none;z-index:99999;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edx-selbar{display:flex;align-items:center;gap:8px;padding:6px 16px;background:var(--teal-soft);border-bottom:1px solid var(--teal-line);font-size:12px;color:var(--teal-deep)}
+.edx-selbar[hidden]{display:none}
+.edx-selbar b{font-weight:800}
+.edx-move-sel{margin-left:auto;border:1px solid var(--line2);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:12px;padding:3px 6px;max-width:170px;cursor:pointer}
+.edx-selclear{border:0;background:transparent;color:var(--blue);font:inherit;font-size:12px;cursor:pointer;padding:2px 4px}
+.edx-selclear:hover{text-decoration:underline}
+</style>
 </head><body><div class="app">
 <div class="side-mask" id="sideMask" aria-hidden="true"></div>
 <div id="dropOverlay" hidden aria-hidden="true"><div class="do-inner"><div class="do-ic">＋</div><b>松手即可添加成果</b><small>支持单个 HTML 文件、多个文件或整个项目文件夹<br>松手即添加并自动定位，可随时保存到库文件夹</small></div></div>
@@ -783,7 +806,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
   </div></main></div>
 <script>window.__SHELL_CFG__ = {"mode":"A","uid":"cc-lib-20261225-base","cats":[{"id":"c1","name":"模型-做供需模型","icon":"📦","short":"做供需模型"},{"id":"c2","name":"模型-！做统计报表变革","icon":"📊","short":"！做统计报表变革"},{"id":"c3","name":"模型-10-22 汇报完整材料 demo","icon":"🚨","short":"10-22 汇报"},{"id":"c4","name":"模型-发货单与发运审批流","icon":"🚚","short":"发货单与发运审批"},{"id":"c5","name":"模型-混凝土链三单样表","icon":"📋","short":"混凝土链三单样表"},{"id":"c6","name":"工具-本地网页工具（最新版）","icon":"🛠️","short":"本地网页工具"},{"id":"c7","name":"展示-规程图解与汇报","icon":"📚","short":"规程图解与汇报"}],"items":[{"id":1,"cat":"c1","title":"V3-供需闭环版","origTitle":"V3-供需闭环版","dt":"2026-10-22","ev":"V3-供需闭环版/assets/data.js（2026-10-22 10:52 创建）","size":165474,"desc":"需求—库存—采购闭环，MRP 按需排采与齐套匹配度对照，原项目含 PRD/测试。","file":"01_V3-供需闭环版-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/01_V3-供需闭环版.html","thumb":"缩略图/1.jpg","addon":0,"blobKey":""},{"id":2,"cat":"c1","title":"V2-齐套校验版","origTitle":"V2-齐套校验版","dt":"2026-10-22","ev":"V2-齐套校验版/assets/data.js（2026-10-22 01:03 创建）","size":224255,"desc":"按浇筑计划校验八种原材料齐套情况，定位缺口与短边约束。","file":"02_V2-齐套校验版-单文件展示版.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/02_V2-齐套校验版.html","thumb":"缩略图/2.jpg","addon":0,"blobKey":""},{"id":3,"cat":"c1","title":"混凝土原材料库存供需校验模型 · 驾驶舱版 V2","origTitle":"混凝土原材料库存供需校验模型 · 驾驶舱版 V2","dt":"2026-10-14","ev":"最早版本：混凝土原材料库存供需校验模型-DemoV1.html（2026-10-14 12:45 创建）","size":517925,"desc":"原材料库存与供需校验驾驶舱版 V2，一屏掌握库存与缺口态势。","file":"03_混凝土原材料库存供需校验模型-驾驶舱版V2.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/03_混凝土原材料库存供需校验模型 · 驾驶舱版 V2.html","thumb":"缩略图/3.jpg","addon":0,"blobKey":""},{"id":4,"cat":"c1","title":"混凝土浇筑计划预测模型 · Demo","origTitle":"混凝土浇筑计划预测模型 · Demo","dt":"2026-10-16","ev":"混凝土浇筑计划预测模型-Demo.html / _predict_template.html（2026-10-16 15:46 创建）","size":197209,"desc":"基于浇筑计划与配合比的未来需求预测演示。","file":"04_混凝土浇筑计划预测模型-Demo.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/04_混凝土浇筑计划预测模型 · Demo.html","thumb":"缩略图/4.jpg","addon":0,"blobKey":""},{"id":5,"cat":"c2","title":"混凝土链统计报表变革-V1.1","origTitle":"混凝土链统计报表变革-V1.1","dt":"2026-10-26","ev":"模型-!做统计报表变革/scripts/dump_ia_32.py（10:54）；V1.html 14:59、V1.1.html 22:57","size":243619,"desc":"混凝土链统计报表体系变革方案 V1.1，展示报表口径与流程重构。","file":"05_混凝土链统计报表变革-V1.1.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/05_混凝土链统计报表变革-V1.1.html","thumb":"缩略图/5.jpg","addon":0,"blobKey":""},{"id":6,"cat":"c3","title":"混凝土链预警模型 · 交互原型 V1.0","origTitle":"混凝土链预警模型 · 交互原型 V1.0","dt":"2026-10-22","ev":"混凝土链预警模型/prototype/index.html（2026-10-22 08:41 创建）","size":88950,"desc":"8 大环节 52 条规则、态势大屏与预警处置闭环交互原型 V1.0。","file":"06_混凝土链预警模型-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/06_混凝土链预警模型 · 交互原型 V1.0.html","thumb":"缩略图/6.jpg","addon":0,"blobKey":""},{"id":7,"cat":"c3","title":"配合比报告审查系统","origTitle":"配合比报告审查系统","dt":"2026-10-20","ev":"最早版本：10-20 看亚伟同事demo…/配合比报告审查系统（单文件版）.html（16:47）","size":117372,"desc":"配合比报告智能审查系统单文件版，展示规则校核与结论输出。","file":"07_配合比报告审查系统（单文件版）.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/07_配合比报告审查系统.html","thumb":"缩略图/7.jpg","addon":0,"blobKey":""},{"id":8,"cat":"c3","title":"视频坍落度监控","origTitle":"视频坍落度监控","dt":"2026-10-22","ev":"视频坍落度监控/index.html、manage.html、shelf.html（2026-10-22 08:41 创建）","size":14305298,"desc":"视频坍落度检测、试块货架复核与素材管理三视图，内嵌 4 段压缩视频。","file":"08_视频坍落度监控-单文件展示版.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/08_视频坍落度监控.html","thumb":"缩略图/8.jpg","addon":0,"blobKey":""},{"id":9,"cat":"c4","title":"混凝土发运审批流","origTitle":"混凝土发运审批流","dt":"2026-12-21","ev":"混凝土发运审批流-本地演示包/混凝土发运审批流.html（2026-12-21 19:48 创建）","size":345760,"desc":"发货单到审批流的本地演示包，含 4 个业务表单与汇报大屏。","file":"09_混凝土发运审批流-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/09_混凝土发运审批流.html","thumb":"缩略图/9.jpg","addon":0,"blobKey":""},{"id":10,"cat":"c4","title":"混凝土发运数据流转 · 汇报大屏","origTitle":"混凝土发运数据流转 · 汇报大屏","dt":"2026-12-21","ev":"混凝土发运数据流转-汇报大屏.html（2026-12-21 20:03 创建；汇总表记 12-22）","size":64499,"desc":"混凝土发运数据在各系统间的流转全景汇报大屏。","file":"10_混凝土发运数据流转-汇报大屏.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/10_混凝土发运数据流转 · 汇报大屏.html","thumb":"缩略图/10.jpg","addon":0,"blobKey":""},{"id":11,"cat":"c4","title":"混凝土发货单-1218","origTitle":"混凝土发货单-1218","dt":"2026-12-15","ev":"最早版本名：混凝土发货单-12月15日-V0.11.html；1218 版 2026-12-18 创建","size":485167,"desc":"混凝土发货单表单（1218 版）所见即所得填写演示。","file":"11_混凝土发货单-1218.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/11_混凝土发货单-1218.html","thumb":"缩略图/11.jpg","addon":0,"blobKey":""},{"id":12,"cat":"c4","title":"发货单签收 · 移动端原型","origTitle":"发货单签收 · 移动端原型","dt":"2026-11-27","ev":"11-27 采购技术规格书+demo/发货单签收 mobile_demo.html（2026-11-27 10:15 创建）","size":1617267,"desc":"发货单签收移动端原型，适配一线现场手机操作。","file":"12_发货单签收 mobile_demo.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/12_发货单签收 · 移动端原型.html","thumb":"缩略图/12.jpg","addon":0,"blobKey":""},{"id":13,"cat":"c5","title":"混凝土链三单样表","origTitle":"混凝土链三单样表","dt":"2026-12-10","ev":"混凝土链三单样表/03-混凝土配合比确认单.html（2026-12-10 16:18 创建，最早一份）","size":174072,"desc":"三单样表联动：浇筑计划、发货单、签收单自动带入与 AI 校核。","file":"13_混凝土链三单样表-单文件展示版.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/13_混凝土链三单样表.html","thumb":"缩略图/13.jpg","addon":0,"blobKey":""},{"id":14,"cat":"c6","title":"配合比校核","origTitle":"配合比校核","dt":"2026-12-02","ev":"项目工具-通用文件规则提取/docs/specs/2026-12-02-mixcheck-design.md（11:29 创建）","size":20989417,"desc":"配合比校核本地工具，单文件离线可用（20MB 内嵌数据）。","file":"14_配合比校核-单文件.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/14_配合比校核.html","thumb":"缩略图/14.jpg","addon":0,"blobKey":""},{"id":15,"cat":"c6","title":"混凝土配合比智能校验审核系统","origTitle":"混凝土配合比智能校验审核系统","dt":"2026-11-13","ev":"使用说明.md 整理日期 2026-11-13；最早任务 20261113-122113-8ddbb1（源码 11-18 归档）","size":12861067,"desc":"本地 OCR + 结构化字段抽取 + 可编辑规则引擎，内置两份真实样例报告。","file":"15_混凝土配合比智能校验审核系统-单文件展示版.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/15_混凝土配合比智能校验审核系统.html","thumb":"缩略图/15.jpg","addon":0,"blobKey":""},{"id":16,"cat":"c6","title":"原材料比对 · 试验大纲合规校核","origTitle":"原材料比对 · 试验大纲合规校核","dt":"2026-11-28","ev":"工具-原材料比对试验大纲/docs/.../2026-11-28-原材料比对试验大纲-design.md（18:06）","size":21783861,"desc":"检测报告 × 试验大纲合规校核，16 份资料、35 个规则库、85 张页图。","file":"16_原材料比对试验大纲-单文件展示版.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/16_原材料比对 · 试验大纲合规校核.html","thumb":"缩略图/16.jpg","addon":0,"blobKey":""},{"id":17,"cat":"c6","title":"文档脱敏工具","origTitle":"文档脱敏工具","dt":"2026-10-29","ev":"工具-PDF脱敏/README.md（2026-10-29 17:27 创建）；web/index.html 10-30 11:09","size":5906039,"desc":"PDF/Word/PPT 文档脱敏工具，内置 4 条真实历史任务与 109 条实体库。","file":"17_文档脱敏工具-单文件展示版.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/17_文档脱敏工具.html","thumb":"缩略图/17.jpg","addon":0,"blobKey":""},{"id":18,"cat":"c7","title":"混凝土供应链规定 · 第12章 多方互动逻辑图","origTitle":"混凝土供应链规定 · 第12章 多方互动逻辑图","dt":"2026-10-28","ev":"混凝土供应链规定-第12章-多方互动逻辑图-20261028.html（2026-10-28 11:04 创建）","size":185621,"desc":"《混凝土供应链管理规定》第 12 章多方互动逻辑图。","file":"18_混凝土供应链规定-第12章-多方互动逻辑图-20261028.html","order":0,"pinned":0,"pinAt":0,"tags":[],"path":"模型/18_混凝土供应链规定 · 第12章 多方互动逻辑图.html","thumb":"缩略图/18.jpg","addon":0,"blobKey":""},{"id":19,"cat":"c7","title":"混凝土链管理规定 · 一页读懂","origTitle":"混凝土链管理规定 · 一页读懂","dt":"2026-10-16","ev":"最早版本：混凝土链管理规定-一页读懂-20261016-105841.html（16:12；160621 版 16:06 创建）","size":140977,"desc":"一页读懂混凝土链管理规定，面向一线的可视化速览。","file":"19_混凝土链管理规定-一页读懂-20261016-160621.html","order":1,"pinned":0,"pinAt":0,"tags":[],"path":"模型/19_混凝土链管理规定 · 一页读懂.html","thumb":"缩略图/19.jpg","addon":0,"blobKey":""},{"id":20,"cat":"c7","title":"K0 风格页 · 六维对比","origTitle":"K0 风格页 · 六维对比","dt":"2026-11-09","ev":"最早版本：11-5 !小组最新成果/中间文件/对照页_新数智化系统vs智慧工地V1.html（09:08）","size":11021,"desc":"K0 风格页六维对比展示。","file":"20_K0风格页_六维对比.html","order":2,"pinned":0,"pinAt":0,"tags":[],"path":"模型/20_K0 风格页 · 六维对比.html","thumb":"缩略图/20.jpg","addon":0,"blobKey":""},{"id":21,"cat":"c7","title":"智慧工地怎么看 · 答疑（第 2 批）","origTitle":"智慧工地怎么看 · 答疑（第 2 批）","dt":"2026-11-05","ev":"第1批：！2智慧工地/_智慧工地答疑输出/智慧工地怎么看_答疑.html（14:34）；第2批 19:15","size":36535,"desc":"智慧工地怎么看 · 第 2 批答疑。","file":"21_智慧工地怎么看_答疑_第2批.html","order":3,"pinned":0,"pinAt":0,"tags":[],"path":"模型/21_智慧工地怎么看 · 答疑（第 2 批）.html","thumb":"缩略图/21.jpg","addon":0,"blobKey":""},{"id":22,"cat":"c7","title":"从表证单书到逻辑数据实体 V2","origTitle":"从表证单书到逻辑数据实体 V2","dt":"2026-12-18","ev":"12-18 本周总结/从表证单书到逻辑数据实体-V2.html（2026-12-18 11:13 创建）","size":103501,"desc":"从表证单书到逻辑数据实体 V2，数据结构化梳理成果。","file":"22_从表证单书到逻辑数据实体-V2.html","order":4,"pinned":0,"pinAt":0,"tags":[],"path":"模型/22_从表证单书到逻辑数据实体 V2.html","thumb":"缩略图/22.jpg","addon":0,"blobKey":""},{"id":23,"cat":"c7","title":"混凝土链指标层级示意图","origTitle":"混凝土链指标层级示意图","dt":"2026-12-18","ev":"12-18 本周总结/混凝土链指标层级示意图.html（2026-12-18 11:13 创建）","size":10235,"desc":"混凝土链指标层级示意图。","file":"23_混凝土链指标层级示意图.html","order":5,"pinned":0,"pinAt":0,"tags":[],"path":"模型/23_混凝土链指标层级示意图.html","thumb":"缩略图/23.jpg","addon":0,"blobKey":""},{"id":24,"cat":"c7","title":"AE 系统关系图 · 示意图","origTitle":"AE 系统关系图 · 示意图","dt":"2026-11-11","ev":"AE系统关系图-示意图.html（2026-11-11 10:54 创建）","size":12404,"desc":"AE 系统关系图示意图。","file":"24_AE系统关系图-示意图.html","order":6,"pinned":0,"pinAt":0,"tags":[],"path":"模型/24_AE 系统关系图 · 示意图.html","thumb":"缩略图/24.jpg","addon":0,"blobKey":""},{"id":25,"cat":"c7","title":"核电建造事件与权威统计 2020–2025","origTitle":"核电建造事件与权威统计 2020–2025","dt":"2026-10-29","ev":"10-29 经验反馈/核电建造事件与权威统计_2020-2025.html（2026-10-29 16:25 创建）","size":37487,"desc":"核电建造事件与权威统计 2020–2025 数据可视化。","file":"25_核电建造事件与权威统计_2020-2025.html","order":7,"pinned":0,"pinAt":0,"tags":[],"path":"模型/25_核电建造事件与权威统计 2020–2025.html","thumb":"缩略图/25.jpg","addon":0,"blobKey":""},{"id":26,"cat":"c7","title":"混凝土供应链质量管理场景梳理专家研讨会纪要","origTitle":"混凝土供应链质量管理场景梳理专家研讨会纪要","dt":"2026-10-27","ev":"研讨会纪要 md（15:27）与 转换-…专家研讨会纪要_20261026.html（15:59 创建）","size":32274,"desc":"混凝土供应链质量管理场景梳理专家研讨会纪要。","file":"26_转换-混凝土供应链质量管理场景梳理专家研讨会纪要_20261026.html","order":8,"pinned":0,"pinAt":0,"tags":[],"path":"模型/26_混凝土供应链质量管理场景梳理专家研讨会纪要.html","thumb":"缩略图/26.jpg","addon":0,"blobKey":""}],"savedAt":1798187049624,"pureManager":1};</script><script src="团队同步配置.js"></script><script>(function () {
   'use strict';
-  window.__APP_VERSION__ = 'v49'; // 一键更新时用于校验下载内容
+  window.__APP_VERSION__ = 'v50'; // 一键更新时用于校验下载内容
   var CFG = window.__SHELL_CFG__ || {};
   var EXT = window.__LIB_LAYOUT__ || null;
   var TEAM = window.__TEAM_SYNC__ || null; // v48：团队同步配置（同目录 团队同步配置.js，可选）
@@ -1742,6 +1765,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
   // ───────────── 统一编辑器 ─────────────
   function openEditor(initialCid, initialEditId) {
     var edKw = '', selCats = {}, lastSelIdx = -1, descTimer = 0, resetListScroll = false;
+    var selItems = {}, lastSelItemIdx = -1, edItemDrag = null, edItemDrop = null;
     var leftW = 236;
     try { var lw0 = parseInt(localStorage.getItem('cc_lib_ed_w::' + uid), 10); if (lw0 >= 176 && lw0 <= 420) leftW = lw0; } catch (e) {}
     var activeCid = (initialCid && catById(initialCid)) ? initialCid : ((state.filter !== 'all' && catById(state.filter)) ? state.filter : (model.cats[0] ? model.cats[0].id : ''));
@@ -1809,15 +1833,16 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
         '<span class="edx-cnt">' + catItems(c.id).length + ' 项</span></div>';
     }
     function itemHTML(it, cat, searchMode) {
-      var ts = cleanTags(it.tags), editing = editingId === it.id;
-      var list = it.pinned ? pinnedList() : nonPinned(it.cid), idx = list.indexOf(it);
+      var ts = cleanTags(it.tags), editing = editingId === it.id, sel = !!selItems[it.id];
       var desc = String(it.desc || '').trim();
       var tagsHTML = ts.map(function (t) { return '<span class="edx-tag">#' + esc(t) + '</span>'; }).join('');
       var metaHTML = (tagsHTML || desc)
         ? tagsHTML + (desc ? '<span class="edx-desc-preview">' + esc(desc) + '</span>' : '')
         : '<span class="edx-desc-preview empty">暂无标签和描述</span>';
-      var html = '<div class="edx-item' + (it.pinned ? ' pinned' : '') + (editing ? ' editing' : '') + '" data-id="' + it.id + '">' +
-        '<div class="edx-item-row" role="button" tabindex="0" data-ed="toggleEdit" data-id="' + it.id + '" title="点击展开编辑详情">' +
+      var html = '<div class="edx-item' + (it.pinned ? ' pinned' : '') + (editing ? ' editing' : '') + (sel ? ' selected' : '') + '" data-id="' + it.id + '">' +
+        '<div class="edx-item-row" role="button" tabindex="0" draggable="true" data-ed="toggleEdit" data-id="' + it.id + '" title="点击展开编辑详情 · 拖动可移动或排序">' +
+          '<span class="edx-grip" aria-hidden="true" title="按住拖动">⋮⋮</span>' +
+          '<input class="edx-item-sel" type="checkbox" draggable="false" data-ed="itemsel" data-id="' + it.id + '"' + (sel ? ' checked' : '') + ' aria-label="选择 ' + esc(it.title) + '" title="选择（Shift 连选）">' +
           '<span class="edx-no">' + noLabel(it) + '</span>' +
           '<div class="edx-main">' +
             '<div class="edx-item-title">' + (searchMode && cat ? '<span class="edx-cat-pill">' + esc(cat.icon) + ' ' + esc(cat.name) + '</span>' : '') + '<span class="tx">' + esc(it.title) + '</span></div>' +
@@ -1825,8 +1850,6 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
           '</div>' +
           '<div class="edx-ops">' +
             '<button class="edx-ibtn' + (it.pinned ? ' on' : '') + '" type="button" data-ed="pin" data-id="' + it.id + '" title="' + (it.pinned ? '取消置顶' : '置顶') + '" aria-label="' + (it.pinned ? '取消置顶' : '置顶') + '">📌</button>' +
-            '<button class="edx-ibtn" type="button" data-ed="up" data-id="' + it.id + '" title="上移"' + (idx <= 0 ? ' disabled' : '') + ' aria-label="上移">↑</button>' +
-            '<button class="edx-ibtn" type="button" data-ed="down" data-id="' + it.id + '" title="下移"' + (idx < 0 || idx >= list.length - 1 ? ' disabled' : '') + ' aria-label="下移">↓</button>' +
             '<button class="edx-ibtn" type="button" data-ed="toggleEdit" data-id="' + it.id + '" title="' + (editing ? '收起详情' : '编辑详情') + '" aria-label="' + (editing ? '收起详情' : '编辑详情') + '" aria-expanded="' + editing + '">' + (editing ? '▴' : '✎') + '</button>' +
           '</div>' +
         '</div>';
@@ -1846,6 +1869,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
           '</div>' +
         '</div>';
       }
+
       return html + '</div>';
     }
     function listHTML() {
@@ -1860,6 +1884,32 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
       if (!arr.length) return '<div class="edx-empty"><b>这个分类还没有条目</b><small>点击右上角「＋ 添加成果」把模型加进来</small></div>';
       return arr.map(function (x) { return itemHTML(x.it, c, false); }).join('');
     }
+    function selIds() {
+      var out = [];
+      resultsList().forEach(function (x) { if (selItems[x.it.id]) out.push(x.it.id); });
+      return out;
+    }
+    function applyItemDrop(ids, toCid, refId, place, quiet) {
+      var c = catById(toCid); if (!c) return false;
+      var moving = {}, moveIds = [];
+      ids.forEach(function (id) { if (!moving[id] && itemById(id)) { moving[id] = 1; moveIds.push(id); } });
+      if (!moveIds.length) return false;
+      var cross = false;
+      moveIds.forEach(function (id) { var it = itemById(id); if (it.cid !== toCid) cross = true; it.cid = toCid; });
+      var rest = catItems(toCid).filter(function (x) { return !moving[x.id]; }).sort(byOrder);
+      var moved = moveIds.map(function (id) { return itemById(id); });
+      var at = rest.length;
+      if (refId && place !== 'end') {
+        var ri = -1; rest.forEach(function (x, k) { if (x.id === refId) ri = k; });
+        if (ri >= 0) at = place === 'before' ? ri : ri + 1;
+      }
+      Array.prototype.splice.apply(rest, [at, 0].concat(moved));
+      rest.forEach(function (x, k) { x.order = 10 + k * 10; });
+      commit();
+      selItems = {}; lastSelItemIdx = -1;
+      if (!quiet) toast(cross ? ('已移动 ' + moveIds.length + ' 项到「' + c.name + '」') : '已调整顺序');
+      return true;
+    }
     function syncCatSelUI() {
       Array.prototype.forEach.call(modalEl.querySelectorAll('.edx-cat'), function (row) {
         var cid = row.getAttribute('data-cid'), on = !!selCats[cid];
@@ -1871,7 +1921,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     function selectCat(cid) {
       if (!cid || !catById(cid)) return;
       if (cid === activeCid && !edKw) return;
-      activeCid = cid; editingId = null; edKw = ''; resetListScroll = true; render();
+      activeCid = cid; editingId = null; edKw = ''; selItems = {}; lastSelItemIdx = -1; resetListScroll = true; render();
     }
     function onCatCheck(e) {
       var ck = e.target.closest('[data-ed="catsel"]');
@@ -1944,6 +1994,111 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
         if (ni) { try { ni.focus(); ni.select(); } catch (err) {} }
       });
     }
+    function bindItemDrag(wrap) {
+      var listEl = wrap.querySelector('#edList');
+      if (!listEl) return;
+      var ghost = null;
+      function clearDropUI() {
+        Array.prototype.forEach.call(wrap.querySelectorAll('.edx-item.drop-before,.edx-item.drop-after'), function (x) { x.classList.remove('drop-before', 'drop-after'); });
+        listEl.classList.remove('drop-end');
+        Array.prototype.forEach.call(wrap.querySelectorAll('.edx-cat.drop-into,.edx-newcat.drop-into'), function (x) { x.classList.remove('drop-into'); });
+        edItemDrop = null;
+      }
+      function removeGhost() {
+        if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        ghost = null;
+      }
+      function clearItemDrag() {
+        clearDropUI();
+        wrap.classList.remove('dragging-items');
+        Array.prototype.forEach.call(wrap.querySelectorAll('.edx-item.dragging'), function (x) { x.classList.remove('dragging'); });
+        removeGhost();
+        edItemDrag = null;
+      }
+      listEl.addEventListener('dragstart', function (e) {
+        var row = e.target.closest ? e.target.closest('.edx-item-row') : null;
+        if (!row) return;
+        if (e.target.closest('input,button,select,textarea,a')) { e.preventDefault(); return; }
+        var id = Number(row.getAttribute('data-id'));
+        if (!id || !itemById(id)) { e.preventDefault(); return; }
+        var order = resultsList().map(function (x) { return x.it.id; });
+        var ids = selItems[id] ? selIds() : [id];
+        if (!ids.length) ids = [id];
+        ids.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+        edItemDrag = { ids: ids };
+        ids.forEach(function (x) { var el = listEl.querySelector('.edx-item[data-id="' + x + '"]'); if (el) el.classList.add('dragging'); });
+        var first = itemById(ids[0]);
+        ghost = document.createElement('div'); ghost.id = 'edxDragGhost';
+        ghost.textContent = ids.length > 1 ? ('移动 ' + ids.length + ' 项') : (first ? first.title : '移动');
+        document.body.appendChild(ghost);
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          try { e.dataTransfer.setData('text/plain', 'edxitems:' + ids.join(',')); } catch (err) {}
+          try { e.dataTransfer.setDragImage(ghost, 16, 16); } catch (err) {}
+        }
+        wrap.classList.add('dragging-items');
+      });
+      wrap.addEventListener('dragover', function (e) {
+        if (!edItemDrag) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        var t = e.target;
+        var catRow = t.closest ? t.closest('.edx-cat') : null;
+        var newBtn = t.closest ? t.closest('.edx-newcat') : null;
+        if (catRow || newBtn) {
+          clearDropUI();
+          if (catRow) catRow.classList.add('drop-into'); else newBtn.classList.add('drop-into');
+          edItemDrop = { kind: catRow ? 'cat' : 'newcat', cid: catRow ? catRow.getAttribute('data-cid') : '' };
+          return;
+        }
+        var inList = t.closest ? t.closest('#edList') : null;
+        if (!inList || edKw) { clearDropUI(); return; }
+        var rowEl = t.closest('.edx-item');
+        clearDropUI();
+        if (rowEl && rowEl.getAttribute('data-id')) {
+          var r = rowEl.getBoundingClientRect();
+          var mode = e.clientY < r.top + r.height / 2 ? 'before' : 'after';
+          rowEl.classList.add('drop-' + mode);
+          edItemDrop = { kind: 'list', refId: Number(rowEl.getAttribute('data-id')), place: mode };
+        } else {
+          listEl.classList.add('drop-end');
+          edItemDrop = { kind: 'list', refId: 0, place: 'end' };
+        }
+      });
+      wrap.addEventListener('drop', function (e) {
+        if (!edItemDrag) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var drag = edItemDrag, drop = edItemDrop;
+        if (drop) clearDropUI();
+        if (drop && drop.kind === 'newcat') {
+          var nm = '新分类', n = 2;
+          while (model.cats.some(function (c) { return c.name === nm; })) { nm = '新分类 ' + n; n++; }
+          var newId = addCategory(nm, '🗂️');
+          if (!newId) { clearItemDrag(); toast('无法新建分类'); return; }
+          applyItemDrop(drag.ids, newId, 0, 'end', true);
+          activeCid = newId; editingId = null; edKw = ''; resetListScroll = true;
+          clearItemDrag();
+          render();
+          var ni = modalEl.querySelector('#edCatName');
+          if (ni) { try { ni.focus(); ni.select(); } catch (err) {} }
+          toast('已新建分类并移入 ' + drag.ids.length + ' 项，输入名称');
+          return;
+        }
+        clearItemDrag();
+        if (!drop) { render(); return; }
+        if (drop.kind === 'cat') {
+          applyItemDrop(drag.ids, drop.cid, 0, 'end');
+          render(); return;
+        }
+        var ac = activeCat(); if (!ac) return;
+        applyItemDrop(drag.ids, ac.id, drop.refId, drop.place);
+        render();
+      });
+      wrap.addEventListener('dragend', function () {
+        if (edItemDrag) clearItemDrag();
+      });
+    }
     function bindEdResizer(wrap) {
       var rz = wrap.querySelector('.edx-resizer'); if (!rz) return;
       var draggingResize = false;
@@ -1995,13 +2150,20 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
           '<aside class="edx-left">' +
             '<div class="edx-left-head"><span>分类</span><button class="edx-newcat" type="button" data-ed="addcat">＋ 新建分类</button></div>' +
             '<div class="edx-cats" id="edCats">' + catsHTML() + '</div>' +
-            '<div class="edx-left-foot">拖动 ⋮⋮ 排序 · 勾选可批量 · 分隔线可调宽</div>' +
+            '<div class="edx-left-foot">拖条目到分类 · 拖 ⋮⋮ 排分类</div>' +
           '</aside>' +
           '<div class="edx-resizer" id="edxResizer" role="separator" aria-orientation="vertical" aria-label="调整分类栏宽度" tabindex="0" title="拖动调整分类栏宽度，双击恢复默认"></div>' +
           '<section class="edx-right">' +
             '<div class="edx-title-row" id="edTitleRow">' + rightHeadHTML() + '</div>' +
             '<div class="edx-tools"><input class="edx-search" id="edKw" type="search" placeholder="搜索全部条目：名称 / 标签 / 描述" value="' + esc(edKw) + '" autocomplete="off">' +
               '<button class="btn pri edx-add" type="button" data-ed="addFile">＋ 添加成果</button></div>' +
+            (function () {
+              var n = selIds().length;
+              return '<div class="edx-selbar" id="edxSelbar"' + (n ? '' : ' hidden') + '><span>已选 <b>' + n + '</b> 项</span>' +
+                '<select class="edx-move-sel" data-ed="moveSel" aria-label="移动所选到分类"><option value="">移动到…</option>' +
+                model.cats.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.icon + ' ' + c.name) + '</option>'; }).join('') +
+                '</select><button class="edx-selclear" type="button" data-ed="clearsel">取消选择</button></div>';
+            })() +
             '<div class="edx-list" id="edList">' + listHTML() + '</div>' +
           '</section>' +
         '</div>' +
@@ -2022,14 +2184,16 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
       wrap.addEventListener('input', onWrapInput);
       wrap.addEventListener('keydown', onWrapKey);
       bindCatDrag(wrap);
+      bindItemDrag(wrap);
       bindEdResizer(wrap);
       if (foot) foot.addEventListener('click', onFootClick);
       var searchEl = wrap.querySelector('#edKw');
       if (searchEl) searchEl.addEventListener('input', function (e) {
         edKw = e.target.value.trim().toLowerCase();
-        editingId = null;
+        editingId = null; selItems = {}; lastSelItemIdx = -1;
         var tr = modalEl.querySelector('#edTitleRow'); if (tr) tr.innerHTML = rightHeadHTML();
         var le = modalEl.querySelector('#edList'); if (le) { le.innerHTML = listHTML(); le.scrollTop = 0; }
+        var sb = modalEl.querySelector('#edxSelbar'); if (sb) sb.hidden = true;
       });
     }
     function onWrapClick(e) {
@@ -2040,11 +2204,25 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
         return;
       }
       var act = el.getAttribute('data-ed');
+      if (act === 'itemsel') {
+        var sid = Number(el.getAttribute('data-id'));
+        var arrNow = resultsList(), idxNow = -1;
+        arrNow.forEach(function (x, k) { if (x.it.id === sid) idxNow = k; });
+        if (idxNow < 0) return;
+        if (e.shiftKey && lastSelItemIdx >= 0 && lastSelItemIdx < arrNow.length) {
+          var ra = Math.min(lastSelItemIdx, idxNow), rz = Math.max(lastSelItemIdx, idxNow);
+          for (var rk = ra; rk <= rz; rk++) selItems[arrNow[rk].it.id] = 1;
+        } else if (selItems[sid]) delete selItems[sid]; else selItems[sid] = 1;
+        lastSelItemIdx = idxNow;
+        render();
+        return;
+      }
+      if (act === 'clearsel') { selItems = {}; lastSelItemIdx = -1; render(); return; }
       if (act === 'catsel' || act === 'catdrag') return;
       if (act === 'addcat') {
         openNewCat(function () {
           activeCid = model.cats.length ? model.cats[model.cats.length - 1].id : '';
-          editingId = null; edKw = ''; resetListScroll = true; render();
+          editingId = null; edKw = ''; selItems = {}; lastSelItemIdx = -1; resetListScroll = true; render();
         });
         return;
       }
@@ -2053,7 +2231,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
         if (!model.cats.length) { toast('请先新建分类'); return; }
         openAddFileDialog(function (added) {
           if (added && added.length && added[0]) activeCid = added[0].cid;
-          editingId = null; edKw = ''; resetListScroll = true; render();
+          editingId = null; edKw = ''; selItems = {}; lastSelItemIdx = -1; resetListScroll = true; render();
           if (added && added.length) {
             var elNew = modalEl.querySelector('.edx-item[data-id="' + added[0].id + '"]');
             if (elNew) {
@@ -2066,7 +2244,14 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
         return;
       }
       var id = Number(el.getAttribute('data-id')), cid = el.getAttribute('data-cid');
-      if (act === 'toggleEdit' && id) { editingId = editingId === id ? null : id; render(); return; }
+      if (act === 'toggleEdit' && id) {
+        if ((e.ctrlKey || e.metaKey) && el.classList.contains('edx-item-row')) {
+          if (selItems[id]) delete selItems[id]; else selItems[id] = 1;
+          resultsList().forEach(function (x, k) { if (x.it.id === id) lastSelItemIdx = k; });
+          render(); return;
+        }
+        editingId = editingId === id ? null : id; render(); return;
+      }
       if (act === 'pin' && id) { var it = itemById(id); if (it) { pinItem(id, !it.pinned); render(); } return; }
       if (act === 'up' && id) { moveItemBy(id, -1); render(); return; }
       if (act === 'down' && id) { moveItemBy(id, 1); render(); return; }
@@ -2074,7 +2259,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
       if (act === 'deladdon' && id) { removeItem(id, function () { if (edIsOpen()) render(); }, function () { if (edIsOpen()) render(); }); editingId = null; render(); return; }
       if (act === 'catrename' && cid) {
         if (!catById(cid)) return;
-        if (activeCid !== cid || edKw) { activeCid = cid; edKw = ''; editingId = null; resetListScroll = true; render(); }
+        if (activeCid !== cid || edKw) { activeCid = cid; edKw = ''; editingId = null; selItems = {}; lastSelItemIdx = -1; resetListScroll = true; render(); }
         var ni = modalEl.querySelector('#edCatName');
         if (ni) { try { ni.focus(); ni.select(); } catch (err) {} }
         return;
@@ -2086,6 +2271,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
         var ci = model.cats.indexOf(c);
         var nextCid = model.cats[ci + 1] ? model.cats[ci + 1].id : (model.cats[ci - 1] ? model.cats[ci - 1].id : '');
         delete selCats[cid];
+        selItems = {}; lastSelItemIdx = -1;
         deleteCategory(cid, function () { activeCid = nextCid; editingId = null; render(); }, function () { if (edIsOpen()) { activeCid = cid; editingId = null; render(); } });
         return;
       }
@@ -2093,6 +2279,12 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     function onWrapChange(e) {
       var el = e.target.closest('[data-ed]'); if (!el) return;
       var act = el.getAttribute('data-ed'), id = Number(el.getAttribute('data-id')), cid = el.getAttribute('data-cid');
+      if (act === 'moveSel') {
+        var toC = el.value; if (!toC) return;
+        var sids = selIds(); if (!sids.length) return;
+        applyItemDrop(sids, toC, 0, 'end'); render();
+        return;
+      }
       if (act === 'catname') {
         var c = catById(cid); if (!c) return;
         var v = String(el.value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
@@ -2130,6 +2322,12 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
       if (e.key === 'Enter') {
         var inp = e.target.closest('input.edx-input, input.edx-cat-title');
         if (inp) { e.preventDefault(); inp.blur(); return; }
+      }
+      if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && e.target.classList && e.target.classList.contains('edx-item-row')) {
+        e.preventDefault();
+        var kid = Number(e.target.getAttribute('data-id'));
+        if (kid) { moveItemBy(kid, e.key === 'ArrowUp' ? -1 : 1); render(); }
+        return;
       }
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('edx-item-row')) {
         e.preventDefault();
@@ -2907,7 +3105,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
         if (!entry) continue;
         var entryRel = String(entry.__rel || entry.webkitRelativePath || entry.name).slice(pref.length);
         var txt = await readFileText(entry);
-        var title = htmlTitleOf(txt, dirName);
+        var title = dirName; // v50：文件夹名作为默认名称（不再用 HTML <title>）
         var cover = findCoverImage(sub, dirName);
         bundles.push({ mode: 'folder', relBase: dirName, files: sub, entry: entry, entryRel: entryRel,
           title: title, path: '项目/' + dirName + '/' + entryRel, htmlText: txt, desc: htmlDescOf(txt),
@@ -2928,7 +3126,7 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
       var base = String(f.name).replace(/\.html?$/i, '');
       var cover2 = findCoverImage(files.filter(function (x) { return !/\.html?$/i.test(x.name || ''); }), '');
       var bundle = { mode: 'file', relBase: '', files: [f], entry: f, entryRel: f.name,
-        title: htmlTitleOf(txt2, base), path: '模型/' + f.name, htmlText: txt2, size: f.size || 0, desc: htmlDescOf(txt2),
+        title: base, path: '模型/' + f.name, htmlText: txt2, size: f.size || 0, desc: htmlDescOf(txt2),
         thumb: cover2 ? await compressThumbFile(cover2).catch(function () { return ''; }) : '' };
       bundles.push(bundle);
       if (!bundle.thumb) ensureBundleThumb(bundle);
@@ -5194,8 +5392,8 @@ textarea.edx-input{resize:vertical;min-height:46px;line-height:1.5}
     add: { ver: 2, steps: [
       { el: '#afDrop', title: '拖入或选择文件', desc: '支持 HTML 与整个项目文件夹，添加后自动定位。', side: 'bottom' }
     ] },
-    editor: { ver: 2, steps: [
-      { el: '#edCats', title: '左侧管分类，右侧直接改', desc: '拖动调序、行内改名或打标签，修改自动保存。', side: 'right' }
+    editor: { ver: 3, steps: [
+      { el: '#edCats', title: '拖动条目到左侧分类', desc: '勾选或按住条目拖到分类即可移动；点条目可改名称、标签和分类。', side: 'right' }
     ] },
     sync: { ver: 4, steps: [
       { el: '.sy-def-block', title: '一键对齐推荐方案', desc: '发布我的方案全组可见；点 ♥ 点赞，点 ★ 输入管理员口令后设为推荐。', side: 'bottom' }
