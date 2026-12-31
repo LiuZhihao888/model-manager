@@ -1,10 +1,10 @@
 {
-  "version": "v51",
+  "version": "v52",
   "date": "2026-12-31",
-  "notes": "统一编辑分类栏精简：去掉复选框、拖动手柄与改名/上下按钮；整行拖动排序、再点名称就地改名，删除按钮仅选中或悬停时出现；条目行也去掉拖动手柄",
+  "notes": "团队方案改版：去掉点赞/热度，上传我的方案+一键同步，团队标准为管理员确认的冻结快照",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "39f7f3f3e727106d5bce5bfd6ed8034da457f0e5e9f38c79bb12c33507b03c46",
-  "size": 349117,
+  "sha256": "0ec596e7928faf7663531efa595b38b8fc2dad7f3dd6bc19ed141b9d3fb42f68",
+  "size": 359484,
   "minVersion": "v24"
 }
