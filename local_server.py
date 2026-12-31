@@ -68,7 +68,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if (not parts or parts[0] not in ('模型', '项目')
                     or any(x in ('.', '..') or ':' in x or '\x00' in x for x in parts)):
                 raise ValueError('路径不受支持')
-            dest = os.path.join(ROOT, *parts)
+            dest = os.path.join(ROOT, '模型统一管理器', *parts)
             if not os.path.abspath(dest).startswith(os.path.abspath(ROOT) + os.sep):
                 raise ValueError('路径越界')
             os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -90,8 +90,8 @@ def main():
     url = 'http://127.0.0.1:%d%s' % (port, path)
     srv = Server(('127.0.0.1', port), Handler)
     print('本地服务已就绪：' + url, flush=True)
-    print('库根目录：' + ROOT, flush=True)
-    print('拖入文件将直接写入本目录的「模型/」或「项目/」，无需再选文件夹。关闭本窗口即停止服务。', flush=True)
+    print('写库目录：' + os.path.join(ROOT, '模型统一管理器'), flush=True)
+    print('拖入文件将直接写入「模型统一管理器/模型/」或「模型统一管理器/项目/」，无需再选文件夹。关闭本窗口即停止服务。', flush=True)
     threading.Timer(0.6, lambda: webbrowser.open(urllib.parse.quote(url, safe=':/'))).start()
     try:
         srv.serve_forever()
