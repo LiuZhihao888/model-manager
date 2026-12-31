@@ -1,10 +1,10 @@
 {
-  "version": "v46",
+  "version": "v47",
   "date": "2026-12-31",
-  "notes": "修复写入路径误落上层、22MB单文件真实缩略图抓取与添加弹窗勾选排版",
+  "notes": "新增本机身份卡与全员方案协作：发布/点赞/采用/排序，点赞最高自动推荐，组长保留一票推荐权，按人合并互不覆盖",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "c4fb367edc4b631f8e4391a7314ffd7ed13d31f787bad440f22a579b7518bbbc",
-  "size": 318546,
+  "sha256": "557a7637f55a4cfeaf6c2c4de9bd4f768a017c6b0392cfb7ad7a9fcd4faa3cf6",
+  "size": 336111,
   "minVersion": "v24"
 }
