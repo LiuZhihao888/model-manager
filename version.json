@@ -1,10 +1,10 @@
 {
-  "version": "v45",
+  "version": "v46",
   "date": "2026-12-31",
-  "notes": "参考 Presenton 改为就地式操作提示：锚定真实按钮的 2-3 步气泡、顶栏与弹窗 ? 提示可随时回放，移除整页引导",
+  "notes": "修复写入路径误落上层、22MB单文件真实缩略图抓取与添加弹窗勾选排版",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "486e7ed4df40c7a345dde180c2ae66beebb22f86cdff58b7e830fca78047aef2",
-  "size": 317577,
+  "sha256": "c4fb367edc4b631f8e4391a7314ffd7ed13d31f787bad440f22a579b7518bbbc",
+  "size": 318546,
   "minVersion": "v24"
 }
