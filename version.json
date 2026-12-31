@@ -1,10 +1,10 @@
 {
-  "version": "v49",
+  "version": "v50",
   "date": "2026-12-31",
-  "notes": "团队同步配置.js 内置令牌打开即用；点 ★ 输管理员口令即可推荐；全界面文案与新手提示精简为每处 1 步",
+  "notes": "文件管理器式拖拽整理：多选拖入分类、拖到新建分类自动建类并命名、拖动排序与插入线；拖入文件默认用文件名命名",
   "file": "模型统一管理器.html",
   "url": "https://raw.githubusercontent.com/LiuZhihao888/model-manager/main/%E6%A8%A1%E5%9E%8B%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86%E5%99%A8.html",
-  "sha256": "fb5a345ba7d0df558f746d82376a4999692c6d8ab7b560f39523de557126e1b4",
-  "size": 337056,
+  "sha256": "37efd19a1dbe9f27df9c1e556ab25fd89055f7c5487f254fba1154e4536d544a",
+  "size": 348094,
   "minVersion": "v24"
 }
